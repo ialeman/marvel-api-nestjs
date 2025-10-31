@@ -17,15 +17,13 @@ export class CharactersService {
 		fs.writeFileSync(this.filePath, JSON.stringify(data, null, 2), 'utf-8');
 	}
 
-	findAll(page: number = 1, limit: number = 5) {
+	findAll(page: any = 1, limit: any = 5) {
 		const characters = this.readData();
 
 		let total: number = characters.length;
 		let start: any = (page - 1) * limit;
-		let end: number = Number.parseInt(start) + limit;
+		let end: number = Number.parseInt(start) + Number.parseInt(limit);
 		const data = characters.slice(start, end);
-
-		console.log("total", total, "start: ", start, "end", end);
 
 		return {
 			page,
